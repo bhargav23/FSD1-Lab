@@ -1,0 +1,24 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Frameset//EN"
+  "http://www.w3.org/TR/html4/frameset.dtd">
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Exp 2d - Frames</title>
+</head>
+<!-- A frameset page has NO <body>. cols splits the window into 3 columns.
+     For 3 rows, change cols to rows: <frameset rows="30%,40%,30%"> -->
+<frameset cols="30%,40%,30%">
+  <!-- noresize stops the user from dragging the frame borders -->
+  <frame src="frame1.html" name="left" noresize>
+  <frame src="frame2.html" name="middle" noresize>
+  <frame src="frame3.html" name="right" noresize>
+
+  <!-- Shown only by browsers that cannot display frames -->
+  <noframes>
+    <body>
+      <p>Your browser does not support frames.
+         <a href="frame2.html">Open the page without frames</a>.</p>
+    </body>
+  </noframes>
+</frameset>
+</html>

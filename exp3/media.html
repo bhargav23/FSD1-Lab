@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Exp 3b - Audio and Video</title>
+</head>
+<body>
+  <h1>Embedding Audio and Video</h1>
+
+  <!-- controls shows the play / pause / volume bar.
+       The browser plays the FIRST <source> whose format it supports. -->
+  <h2>1. Audio</h2>
+  <audio controls>
+    <source src="media/sample.mp3" type="audio/mpeg">
+    <source src="media/sample.ogg" type="audio/ogg">
+    Your browser does not support the audio element.
+  </audio>
+
+  <!-- poster is the picture shown before the video starts -->
+  <h2>2. Video</h2>
+  <video width="480" height="270" controls poster="images/poster.jpg">
+    <source src="media/sample.mp4" type="video/mp4">
+    <source src="media/sample.webm" type="video/webm">
+    Your browser does not support the video element.
+  </video>
+
+  <!-- autoplay works only together with muted in modern browsers -->
+  <h2>3. Video that plays by itself</h2>
+  <video width="320" height="180" autoplay muted loop>
+    <source src="media/sample.mp4" type="video/mp4">
+  </video>
+</body>
+</html>

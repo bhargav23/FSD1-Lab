@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Exp 2c - Registration Form</title>
+</head>
+<body>
+  <!-- action = where the data is sent, method = how it is sent -->
+  <form action="#" method="post">
+    <!-- The table lines up each label with its input -->
+    <table border="1" cellspacing="0" cellpadding="8" align="center">
+      <tr>
+        <th colspan="2">Student Registration Form</th>
+      </tr>
+
+      <!-- Text field -->
+      <tr>
+        <td><label for="fullname">Full Name</label></td>
+        <td><input type="text" id="fullname" name="fullname" placeholder="Enter your name" required></td>
+      </tr>
+
+      <!-- Password field: typed characters are hidden -->
+      <tr>
+        <td><label for="pwd">Password</label></td>
+        <td><input type="password" id="pwd" name="pwd" required></td>
+      </tr>
+
+      <!-- Number field: min and max limit the value -->
+      <tr>
+        <td><label for="age">Age</label></td>
+        <td><input type="number" id="age" name="age" min="16" max="30"></td>
+      </tr>
+
+      <!-- Date field: shows a calendar picker -->
+      <tr>
+        <td><label for="dob">Date of Birth</label></td>
+        <td><input type="date" id="dob" name="dob"></td>
+      </tr>
+
+      <!-- Radio buttons: same name, so only ONE can be selected -->
+      <tr>
+        <td>Gender</td>
+        <td>
+          <input type="radio" id="male" name="gender" value="male">
+          <label for="male">Male</label>
+          <input type="radio" id="female" name="gender" value="female">
+          <label for="female">Female</label>
+        </td>
+      </tr>
+
+      <!-- Checkboxes: ANY number can be selected -->
+      <tr>
+        <td>Languages Known</td>
+        <td>
+          <input type="checkbox" id="c" name="lang" value="C">
+          <label for="c">C</label>
+          <input type="checkbox" id="java" name="lang" value="Java">
+          <label for="java">Java</label>
+          <input type="checkbox" id="python" name="lang" value="Python">
+          <label for="python">Python</label>
+        </td>
+      </tr>
+
+      <!-- Drop-down list: <select> with <option> items -->
+      <tr>
+        <td><label for="branch">Branch</label></td>
+        <td>
+          <select id="branch" name="branch">
+            <option value="">-- Select --</option>
+            <option value="CSE">CSE</option>
+            <option value="ECE">ECE</option>
+            <option value="EEE">EEE</option>
+            <option value="MECH">MECH</option>
+          </select>
+        </td>
+      </tr>
+
+      <!-- List box: size shows 4 items at once, multiple allows many (Ctrl + click) -->
+      <tr>
+        <td><label for="hobbies">Hobbies</label></td>
+        <td>
+          <select id="hobbies" name="hobbies" size="4" multiple>
+            <option value="reading">Reading</option>
+            <option value="music">Music</option>
+            <option value="sports">Sports</option>
+            <option value="coding">Coding</option>
+            <option value="travel">Travel</option>
+          </select>
+        </td>
+      </tr>
+
+      <!-- Text area: multi-line text -->
+      <tr>
+        <td><label for="address">Address</label></td>
+        <td><textarea id="address" name="address" rows="4" cols="30"></textarea></td>
+      </tr>
+
+      <!-- Submit sends the form, Reset clears every field -->
+      <tr>
+        <td colspan="2" align="center">
+          <input type="submit" value="Submit">
+          <input type="reset" value="Reset">
+        </td>
+      </tr>
+    </table>
+  </form>
+</body>
+</html>

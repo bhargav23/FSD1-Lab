@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Exp 1a - HTML Lists</title>
+</head>
+<body>
+  <h1>Working of Lists in HTML</h1>
+
+  <!-- 1. Ordered list: items are numbered automatically -->
+  <h2>1. Ordered List</h2>
+  <ol>
+    <li>HTML</li>
+    <li>CSS</li>
+    <li>JavaScript</li>
+  </ol>
+
+  <!-- type changes the numbering style, start sets the first number -->
+  <ol type="i" start="4">
+    <li>Node.js</li>
+    <li>Express</li>
+  </ol>
+
+  <!-- 2. Unordered list: items get bullets -->
+  <h2>2. Unordered List</h2>
+  <ul type="square">
+    <li>Chrome</li>
+    <li>Firefox</li>
+    <li>Edge</li>
+  </ul>
+
+  <!-- 3. Nested list: a list inside a list item -->
+  <h2>3. Nested List</h2>
+  <ul>
+    <li>Frontend
+      <ul>
+        <li>HTML</li>
+        <li>CSS</li>
+      </ul>
+    </li>
+    <li>Backend
+      <ul>
+        <li>Node.js</li>
+        <li>MongoDB</li>
+      </ul>
+    </li>
+  </ul>
+
+  <!-- 4. Ordered list inside an unordered list -->
+  <h2>4. Ordered List in an Unordered List</h2>
+  <ul>
+    <li>II Year I Semester
+      <ol>
+        <li>Data Structures</li>
+        <li>Digital Logic</li>
+      </ol>
+    </li>
+    <li>II Year II Semester
+      <ol>
+        <li>Database Management Systems</li>
+        <li>Full Stack Development - I</li>
+      </ol>
+    </li>
+  </ul>
+
+  <!-- 5. Definition (description) list: term + its description -->
+  <h2>5. Definition List</h2>
+  <dl>
+    <dt>HTML</dt>
+    <dd>HyperText Markup Language, used to structure a web page.</dd>
+    <dt>CSS</dt>
+    <dd>Cascading Style Sheets, used to style a web page.</dd>
+    <dt>JavaScript</dt>
+    <dd>A scripting language that makes a web page interactive.</dd>
+  </dl>
+</body>
+</html>

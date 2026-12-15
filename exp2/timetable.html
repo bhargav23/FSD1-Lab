@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Exp 2b - Class Timetable</title>
+</head>
+<body>
+  <!-- cellspacing = gap between cells, cellpadding = gap between a cell's border and its text -->
+  <table border="2" cellspacing="3" cellpadding="8" align="center">
+    <caption><b>II B.Tech II Semester CSE (Section A) - Timetable</b></caption>
+
+    <tr>
+      <th>Day / Time</th>
+      <th>9:00-9:50</th>
+      <th>9:50-10:40</th>
+      <th>10:50-11:40</th>
+      <th>11:40-12:30</th>
+      <th>12:30-1:20</th>
+      <th>1:20-2:10</th>
+      <th>2:10-3:00</th>
+      <th>3:00-3:50</th>
+    </tr>
+
+    <tr>
+      <th>MON</th>
+      <td>DMGT</td>
+      <td>OOPJ</td>
+      <td>DBMS</td>
+      <td>AI</td>
+      <!-- One LUNCH cell covers all 6 day rows -->
+      <th rowspan="6">L<br>U<br>N<br>C<br>H</th>
+      <!-- A lab takes 3 periods, so it spans 3 columns -->
+      <td colspan="3" align="center">FSD-1 LAB</td>
+    </tr>
+
+    <tr>
+      <th>TUE</th>
+      <td>OOPJ</td>
+      <td>DBMS</td>
+      <td>UHV</td>
+      <td>DMGT</td>
+      <td>AI</td>
+      <td>OOPJ</td>
+      <td>LIBRARY</td>
+    </tr>
+
+    <tr>
+      <th>WED</th>
+      <td colspan="3" align="center">DBMS LAB</td>
+      <td>AI</td>
+      <td>DMGT</td>
+      <td>UHV</td>
+      <td>SPORTS</td>
+    </tr>
+
+    <tr>
+      <th>THU</th>
+      <td>AI</td>
+      <td>DMGT</td>
+      <td>OOPJ</td>
+      <td>DBMS</td>
+      <td colspan="3" align="center">OOPJ LAB</td>
+    </tr>
+
+    <tr>
+      <th>FRI</th>
+      <td>UHV</td>
+      <td>AI</td>
+      <td>DMGT</td>
+      <td>OOPJ</td>
+      <td>DBMS</td>
+      <td>AI</td>
+      <td>MENTORING</td>
+    </tr>
+
+    <tr>
+      <th>SAT</th>
+      <td>DBMS</td>
+      <td>UHV</td>
+      <td>OOPJ</td>
+      <td>DMGT</td>
+      <td colspan="3" align="center">CLUB ACTIVITIES</td>
+    </tr>
+  </table>
+</body>
+</html>

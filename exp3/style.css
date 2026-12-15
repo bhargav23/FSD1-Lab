@@ -1,0 +1,21 @@
+/* External style sheet: style.css
+   Every rule has the form   selector { property: value; }   */
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #eef4f8;
+}
+
+h1 {
+  color: navy;
+  text-align: center;
+}
+
+h2 {
+  color: purple;
+}
+
+.note {
+  border: 2px dashed teal;
+  padding: 10px;
+}

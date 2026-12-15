@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Exp 3c - Types of CSS</title>
+
+  <!-- 1. EXTERNAL CSS: rules are kept in a separate file and linked here -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- 2. INTERNAL CSS: rules are written inside <style> in the head -->
+  <style>
+    h2 {
+      color: darkgreen;
+      border-bottom: 2px solid darkgreen;
+    }
+    p {
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+  <!-- h1 gets navy colour and centre alignment from style.css (external) -->
+  <h1>Types of CSS</h1>
+
+  <!-- h2 is purple in style.css, but the internal rule comes later, so it wins -->
+  <h2>External and Internal CSS</h2>
+  <p>The heading above is centred by external CSS. This paragraph's 18px font
+     size comes from internal CSS.</p>
+  <p class="note">This box uses the .note class selector from style.css.</p>
+
+  <!-- 3. INLINE CSS: written in the style attribute of one element -->
+  <h2>Inline CSS</h2>
+  <p style="color: crimson; font-weight: bold;">This paragraph is styled with
+     inline CSS using the style attribute.</p>
+
+  <!-- Inline CSS has the highest priority: it overrides the navy colour from style.css -->
+  <h1 style="color: darkorange;">Inline CSS wins over internal and external</h1>
+</body>
+</html>

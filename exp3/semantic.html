@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Exp 3a - HTML5 Semantic Tags</title>
+  <style>
+    /* Borders are added only so each region is visible in the output */
+    header, nav, main, section, article, aside, figure, footer {
+      border: 1px solid #888;
+      margin: 6px;
+      padding: 6px;
+    }
+    .highlight {
+      background-color: yellow;
+    }
+  </style>
+</head>
+<body>
+  <!-- header: introduction / banner of the page -->
+  <header>
+    <h1>TechFest 2026</h1>
+    <p>Department of Computer Science and Engineering</p>
+  </header>
+
+  <!-- nav: main navigation links -->
+  <nav>
+    <a href="#events">Events</a> |
+    <a href="#gallery">Gallery</a> |
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <!-- main: the unique, central content of the page (use only once) -->
+  <main>
+    <!-- section: a themed group of content, usually with a heading -->
+    <section id="events">
+      <h2>Events</h2>
+      <!-- article: a self-contained item that makes sense on its own -->
+      <article>
+        <h3>Web Design Contest</h3>
+        <p>Build a web page in <span class="highlight">2 hours</span> using only HTML and CSS.</p>
+      </article>
+      <article>
+        <h3>Code Debugging</h3>
+        <p>Find and fix the bugs in given JavaScript programs.</p>
+      </article>
+    </section>
+
+    <section id="gallery">
+      <h2>Gallery</h2>
+      <!-- figure + figcaption: an image with its caption -->
+      <figure>
+        <img src="images/campus.jpg" alt="College campus" width="300">
+        <figcaption>Fig 1: Main block, the venue for all events</figcaption>
+      </figure>
+    </section>
+  </main>
+
+  <!-- aside: side content related to the page (tips, ads, quick facts) -->
+  <aside>
+    <h3>Quick Info</h3>
+    <!-- div: a generic block container with no special meaning -->
+    <div>Venue: Seminar Hall</div>
+    <div>Registration: Free for all students</div>
+  </aside>
+
+  <!-- footer: closing information (contact, copyright) -->
+  <footer id="contact">
+    <p>Contact: cse@example.edu | &copy; 2026 Dept. of CSE</p>
+  </footer>
+</body>
+</html>
