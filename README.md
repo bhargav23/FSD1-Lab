@@ -1,4 +1,4 @@
-# FSD-1 Lab: Experiments 1–3 (HTML and CSS)
+# FSD-1 Lab: Experiments 1–4 (HTML and CSS)
 
 Full Stack Development – I Lab (Skill Enhancement Course), R-23 regulation,
 II B.Tech II Semester, Department of CSE, Vishnu Institute of Technology, Bhimavaram.
@@ -31,6 +31,11 @@ keeping the same file names, or change the `src` attributes in the code.
 | 3a | HTML5 semantic tags | `exp3/semantic.html` |
 | 3b | Embedding audio and video | `exp3/media.html` |
 | 3c | Inline, internal and external CSS | `exp3/css-types.html`, `exp3/style.css` |
+| 4(i) | Simple selectors: universal, element, id, class, group | `exp4/simple-selectors.html` |
+| 4(ii) | Combinator selectors: descendant, child, adjacent and general sibling | `exp4/combinator-selectors.html` |
+| 4(iii) | Pseudo-class selectors: link states, `:hover`, `:focus`, `:first-child`, `:last-child`, `:nth-child` | `exp4/pseudo-class.html` |
+| 4(iv) | Pseudo-element selectors: `::first-letter`, `::first-line`, `::before`, `::after`, `::marker`, `::selection` | `exp4/pseudo-element.html` |
+| 4(v) | Attribute selectors: `[attr]`, `=`, `^=`, `$=`, `*=`, `~=` | `exp4/attribute-selectors.html` |
 
 ## Folder structure
 
@@ -45,10 +50,14 @@ FSD1-Lab/
 │   ├── tables.html, timetable.html, register.html
 │   ├── frames.html, frame1.html, frame2.html, frame3.html
 │   └── images/campus.jpg
-└── exp3/
-    ├── semantic.html, media.html, css-types.html, style.css
-    ├── images/campus.jpg, poster.jpg
-    └── media/sample.mp3, sample.ogg, sample.mp4, sample.webm
+├── exp3/
+│   ├── semantic.html, media.html, css-types.html, style.css
+│   ├── images/campus.jpg, poster.jpg
+│   └── media/sample.mp3, sample.ogg, sample.mp4, sample.webm
+└── exp4/
+    ├── simple-selectors.html, combinator-selectors.html
+    ├── pseudo-class.html, pseudo-element.html
+    └── attribute-selectors.html
 ```
 
 ## Notes
@@ -58,3 +67,5 @@ FSD1-Lab/
 - In `exp1/profiles.html`, replace the two placeholder LinkedIn links with real profile URLs.
 - `cellspacing`, `cellpadding` and `align` are obsolete in HTML5 but still work in every browser;
   the CSS equivalents come in later experiments.
+- Every Experiment 4 page keeps its CSS in a `<style>` block, so each program is a single file.
+  In `exp4/attribute-selectors.html`, `syllabus.pdf` and `about.html` are sample link addresses only.

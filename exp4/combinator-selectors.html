@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Exp 4(ii) - Combinator Selectors</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+    }
+    .demo {
+      border: 1px solid gray;
+      padding: 0 10px;
+      margin-bottom: 10px;
+    }
+
+    /* 1. Descendant (space): every <p> anywhere inside .descendant */
+    .descendant p {
+      color: crimson;
+      font-weight: bold;
+    }
+
+    /* 2. Child (>): only the <p> elements that are DIRECT children of .child */
+    .child > p {
+      color: crimson;
+      font-weight: bold;
+    }
+
+    /* 3. Adjacent sibling (+): the ONE <p> that comes right after an <h3> */
+    .adjacent h3 + p {
+      color: crimson;
+      font-weight: bold;
+    }
+
+    /* 4. General sibling (~): EVERY <p> that comes after an <h3> */
+    .general h3 ~ p {
+      color: crimson;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h1>Combinator Selectors</h1>
+  <p>Text in bold crimson is matched by the selector of its box.</p>
+
+  <h2>1. Descendant selector: .descendant p</h2>
+  <div class="demo descendant">
+    <p>A child paragraph: matched.</p>
+    <section>
+      <p>A grandchild paragraph inside a section: also matched.</p>
+    </section>
+  </div>
+
+  <h2>2. Child selector: .child &gt; p</h2>
+  <div class="demo child">
+    <p>A child paragraph: matched.</p>
+    <section>
+      <p>A grandchild paragraph inside a section: not matched.</p>
+    </section>
+  </div>
+
+  <h2>3. Adjacent sibling selector: h3 + p</h2>
+  <div class="demo adjacent">
+    <h3>Heading</h3>
+    <p>The paragraph right after the h3: matched.</p>
+    <p>The next paragraph: not matched.</p>
+  </div>
+
+  <h2>4. General sibling selector: h3 ~ p</h2>
+  <div class="demo general">
+    <p>A paragraph before the h3: not matched.</p>
+    <h3>Heading</h3>
+    <p>The first paragraph after the h3: matched.</p>
+    <p>The second paragraph after the h3: also matched.</p>
+  </div>
+</body>
+</html>

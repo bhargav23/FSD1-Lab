@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Exp 4(iii) - Pseudo-class Selectors</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+    }
+
+    /* 1. Link states: write them in the order link, visited, hover, active */
+    a:link {
+      color: blue;
+    }
+    a:visited {
+      color: purple;
+    }
+    a:hover {
+      color: red;
+      text-decoration: none;
+    }
+    a:active {
+      color: orange;
+    }
+
+    /* 2. :hover works on any element, not only links */
+    button:hover {
+      background-color: teal;
+      color: white;
+    }
+
+    /* 3. :focus: the input the user is typing in */
+    input:focus {
+      background-color: lightyellow;
+      border: 2px solid teal;
+      outline: none;
+    }
+
+    /* 4. Structural pseudo-classes: position among siblings */
+    li:first-child {
+      color: green;
+      font-weight: bold;
+    }
+    li:last-child {
+      color: red;
+    }
+    tr:nth-child(even) {
+      background-color: lightgray;
+    }
+  </style>
+</head>
+<body>
+  <h1>Pseudo-class Selectors</h1>
+
+  <h2>1. Link states</h2>
+  <p><a href="https://www.w3schools.com/css/">CSS Tutorial</a>: hover over the link, then click it.</p>
+
+  <h2>2. :hover</h2>
+  <button type="button">Move the mouse over me</button>
+
+  <h2>3. :focus</h2>
+  <input type="text" placeholder="Click here and type">
+
+  <h2>4. :first-child and :last-child</h2>
+  <ul>
+    <li>First item (green)</li>
+    <li>Second item</li>
+    <li>Last item (red)</li>
+  </ul>
+
+  <h2>5. :nth-child(even)</h2>
+  <table border="1" cellpadding="6">
+    <tr><th>Roll No</th><th>Name</th></tr>
+    <tr><td>101</td><td>Anil</td></tr>
+    <tr><td>102</td><td>Bhavya</td></tr>
+    <tr><td>103</td><td>Charan</td></tr>
+    <tr><td>104</td><td>Divya</td></tr>
+  </table>
+</body>
+</html>

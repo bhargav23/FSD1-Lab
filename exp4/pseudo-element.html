@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Exp 4(iv) - Pseudo-element Selectors</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      width: 520px;
+    }
+
+    /* 1. ::first-letter: the first letter of the paragraph */
+    .intro::first-letter {
+      font-size: 250%;
+      color: teal;
+      font-weight: bold;
+    }
+
+    /* 2. ::first-line: the first line as the browser wraps it */
+    .intro::first-line {
+      font-variant: small-caps;
+    }
+
+    /* 3. ::before: inserts content in front of the element */
+    h2::before {
+      content: "» ";
+      color: orange;
+    }
+
+    /* 4. ::after: inserts content after the element */
+    .required::after {
+      content: " *";
+      color: red;
+    }
+
+    /* 5. ::marker: the bullet or number of a list item */
+    li::marker {
+      color: teal;
+    }
+
+    /* 6. ::selection: text the user selects with the mouse */
+    ::selection {
+      background-color: orange;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <h1>Pseudo-element Selectors</h1>
+
+  <h2>::first-letter and ::first-line</h2>
+  <p class="intro">Cascading Style Sheets describe how HTML elements are shown on screen.
+     A pseudo-element styles one part of an element, such as its first letter or its
+     first line, without adding any extra tags to the HTML.</p>
+
+  <h2>::before and ::after</h2>
+  <p class="required">Name</p>
+  <p class="required">Email</p>
+
+  <h2>::marker</h2>
+  <ol>
+    <li>HTML</li>
+    <li>CSS</li>
+    <li>JavaScript</li>
+  </ol>
+
+  <h2>::selection</h2>
+  <p>Select this sentence with the mouse to see the orange highlight.</p>
+</body>
+</html>

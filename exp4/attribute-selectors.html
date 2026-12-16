@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Exp 4(v) - Attribute Selectors</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+    }
+
+    /* 1. [attr]: elements that HAVE the attribute, any value */
+    [title] {
+      border-bottom: 2px dotted gray;
+      cursor: help;
+    }
+
+    /* 2. [attr="value"]: the value is EXACTLY this */
+    input[type="text"] {
+      border: 2px solid teal;
+    }
+    input[type="password"] {
+      border: 2px solid orange;
+    }
+
+    /* 3. [attr^="value"]: the value STARTS with this */
+    a[href^="https"] {
+      color: green;
+    }
+
+    /* 4. [attr$="value"]: the value ENDS with this */
+    a[href$=".pdf"] {
+      color: red;
+    }
+
+    /* 5. [attr*="value"]: the value CONTAINS this anywhere */
+    a[href*="w3schools"] {
+      font-weight: bold;
+    }
+
+    /* 6. [attr~="word"]: the value is a space-separated list that includes this word */
+    [class~="note"] {
+      background-color: lightyellow;
+      padding: 6px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Attribute Selectors</h1>
+
+  <h2>1. [title]</h2>
+  <p>Hover over <span title="HyperText Markup Language">HTML</span> to see its title.</p>
+
+  <h2>2. [type="text"] and [type="password"]</h2>
+  <form>
+    <input type="text" placeholder="Username">
+    <input type="password" placeholder="Password">
+    <input type="submit" value="Login">
+  </form>
+
+  <h2>3, 4, 5. href starts with, ends with, contains</h2>
+  <ul>
+    <li><a href="https://www.w3schools.com/css/">CSS Tutorial</a>: starts with https and contains w3schools</li>
+    <li><a href="syllabus.pdf">Syllabus</a>: ends with .pdf</li>
+    <li><a href="about.html">About</a>: matches none of the three</li>
+  </ul>
+
+  <h2>6. [class~="note"]</h2>
+  <p class="note">class="note"</p>
+  <p class="box note">class="box note"</p>
+  <p class="notebook">class="notebook" is a different word, so it is not matched.</p>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Exp 4(i) - Simple Selectors</title>
+  <style>
+    /* 1. Universal selector (*): every element on the page */
+    * {
+      font-family: Verdana, sans-serif;
+    }
+
+    /* 2. Element selector: every <p> element */
+    p {
+      color: #333333;
+      line-height: 1.5;
+    }
+
+    /* 3. Id selector (#): the ONE element with id="title" */
+    #title {
+      background-color: teal;
+      color: white;
+      padding: 10px;
+    }
+
+    /* 4. Class selector (.): every element with class="highlight" */
+    .highlight {
+      background-color: yellow;
+    }
+
+    /* 5. Group selector (,): one rule for several selectors */
+    h2, h3 {
+      color: darkblue;
+    }
+  </style>
+</head>
+<body>
+  <h1 id="title">Simple Selectors</h1>
+
+  <h2>1. Universal selector</h2>
+  <p>The * rule gives every element on this page the Verdana font.</p>
+
+  <h2>2. Element selector</h2>
+  <p>Every paragraph is dark grey with 1.5 line spacing because of the p rule.</p>
+
+  <h2>3. Id selector</h2>
+  <p>Only the main heading has id="title", so only it has the teal background.</p>
+
+  <h2>4. Class selector</h2>
+  <p class="highlight">This paragraph has class="highlight".</p>
+  <p>A class can be reused on any element: <span class="highlight">this span</span> has it too.</p>
+
+  <h2>5. Group selector</h2>
+  <h3>The h2 and h3 headings share one rule, so both are dark blue.</h3>
+</body>
+</html>
