@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Exp 5a - Ways to Reference a Colour</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+    }
+    .swatch {
+      display: inline-block;
+      width: 220px;
+      padding: 18px 10px;
+      margin: 6px;
+      border: 1px solid #999999;
+      font-family: "Courier New", monospace;
+    }
+
+    /* 1. The same colour (tomato) written four ways */
+    .named { background-color: tomato; }
+    .hex   { background-color: #ff6347; }
+    .rgb   { background-color: rgb(255, 99, 71); }
+    .hsl   { background-color: hsl(9, 100%, 64%); }
+
+    /* 2. Short hex: #f63 means #ff6633 (each digit is doubled) */
+    .short-hex { background-color: #f63; }
+
+    /* 3. Alpha (transparency): 1 = solid, 0 = fully transparent */
+    .rgba-80 { background-color: rgba(255, 99, 71, 0.8); }
+    .rgba-40 { background-color: rgba(255, 99, 71, 0.4); }
+    .hsla-20 { background-color: hsla(9, 100%, 64%, 0.2); }
+
+    /* 4. color sets the text colour, background-color the fill */
+    .text-demo {
+      color: white;
+      background-color: navy;
+      padding: 10px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Ways to Reference a Colour in CSS</h1>
+
+  <h2>1. One colour, four ways</h2>
+  <div class="swatch named">tomato</div>
+  <div class="swatch hex">#ff6347</div>
+  <div class="swatch rgb">rgb(255, 99, 71)</div>
+  <div class="swatch hsl">hsl(9, 100%, 64%)</div>
+
+  <h2>2. Short hex</h2>
+  <div class="swatch short-hex">#f63 = #ff6633</div>
+
+  <h2>3. Transparency with rgba() and hsla()</h2>
+  <div class="swatch rgba-80">rgba(255, 99, 71, 0.8)</div>
+  <div class="swatch rgba-40">rgba(255, 99, 71, 0.4)</div>
+  <div class="swatch hsla-20">hsla(9, 100%, 64%, 0.2)</div>
+
+  <h2>4. Text colour and background colour</h2>
+  <p class="text-demo">color: white; background-color: navy;</p>
+</body>
+</html>

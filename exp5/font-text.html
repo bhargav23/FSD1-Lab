@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Exp 5c - Font and Text Properties</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+    }
+
+    /* i. font-size: px, em, % or a keyword */
+    .size-px      { font-size: 12px; }
+    .size-em      { font-size: 1.5em; }
+    .size-percent { font-size: 200%; }
+
+    /* ii. font-weight: normal, bold, or 100 to 900 */
+    .weight-normal { font-weight: normal; }
+    .weight-bold   { font-weight: bold; }
+    .weight-900    { font-weight: 900; }
+
+    /* iii. font-style */
+    .style-normal  { font-style: normal; }
+    .style-italic  { font-style: italic; }
+    .style-oblique { font-style: oblique; }
+
+    /* iv. text-decoration */
+    .underline    { text-decoration: underline; }
+    .overline     { text-decoration: overline; }
+    .line-through { text-decoration: line-through; }
+    .no-line      { text-decoration: none; }
+
+    /* v. text-transform */
+    .upper   { text-transform: uppercase; }
+    .lower   { text-transform: lowercase; }
+    .capital { text-transform: capitalize; }
+
+    /* vi. text-align (inside a fixed-width box so the effect shows) */
+    .align-box {
+      width: 420px;
+      border: 1px solid gray;
+      padding: 4px 8px;
+      margin: 6px 0;
+    }
+    .left    { text-align: left; }
+    .center  { text-align: center; }
+    .right   { text-align: right; }
+    .justify { text-align: justify; }
+  </style>
+</head>
+<body>
+  <h1>Font and Text Properties</h1>
+
+  <h2>i. font-size</h2>
+  <p class="size-px">font-size: 12px</p>
+  <p class="size-em">font-size: 1.5em</p>
+  <p class="size-percent">font-size: 200%</p>
+
+  <h2>ii. font-weight</h2>
+  <p class="weight-normal">font-weight: normal</p>
+  <p class="weight-bold">font-weight: bold</p>
+  <p class="weight-900">font-weight: 900</p>
+
+  <h2>iii. font-style</h2>
+  <p class="style-normal">font-style: normal</p>
+  <p class="style-italic">font-style: italic</p>
+  <p class="style-oblique">font-style: oblique</p>
+
+  <h2>iv. text-decoration</h2>
+  <p class="underline">text-decoration: underline</p>
+  <p class="overline">text-decoration: overline</p>
+  <p class="line-through">text-decoration: line-through</p>
+  <p><a href="https://www.w3schools.com/css/" class="no-line">A link with text-decoration: none</a></p>
+
+  <h2>v. text-transform</h2>
+  <p class="upper">text-transform: uppercase</p>
+  <p class="lower">TEXT-TRANSFORM: LOWERCASE</p>
+  <p class="capital">text-transform: capitalize makes each word start with a capital</p>
+
+  <h2>vi. text-align</h2>
+  <p class="align-box left">text-align: left</p>
+  <p class="align-box center">text-align: center</p>
+  <p class="align-box right">text-align: right</p>
+  <p class="align-box justify">text-align: justify stretches the spaces between words so
+     that every full line reaches both the left and the right edge of the box.</p>
+</body>
+</html>

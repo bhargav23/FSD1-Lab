@@ -1,4 +1,4 @@
-# FSD-1 Lab: Experiments 1–4 (HTML and CSS)
+# FSD-1 Lab: Experiments 1–5 (HTML and CSS)
 
 Full Stack Development – I Lab (Skill Enhancement Course), R-23 regulation,
 II B.Tech II Semester, Department of CSE, Vishnu Institute of Technology, Bhimavaram.
@@ -36,6 +36,10 @@ keeping the same file names, or change the `src` attributes in the code.
 | 4(iii) | Pseudo-class selectors: link states, `:hover`, `:focus`, `:first-child`, `:last-child`, `:nth-child` | `exp4/pseudo-class.html` |
 | 4(iv) | Pseudo-element selectors: `::first-letter`, `::first-line`, `::before`, `::after`, `::marker`, `::selection` | `exp4/pseudo-element.html` |
 | 4(v) | Attribute selectors: `[attr]`, `=`, `^=`, `$=`, `*=`, `~=` | `exp4/attribute-selectors.html` |
+| 5a | Ways to reference a colour: name, hex, `rgb()`, `rgba()`, `hsl()`, `hsla()` | `exp5/colors.html` |
+| 5b | Background image halfway down, tiled horizontally, fixed while scrolling | `exp5/background.html`, `exp5/images/tile.png` |
+| 5c | Font and text: size, weight, style, decoration, transform, align | `exp5/font-text.html` |
+| 5d | CSS box model: content, padding, border, margin and `box-sizing` | `exp5/box-model.html` |
 
 ## Folder structure
 
@@ -54,10 +58,13 @@ FSD1-Lab/
 │   ├── semantic.html, media.html, css-types.html, style.css
 │   ├── images/campus.jpg, poster.jpg
 │   └── media/sample.mp3, sample.ogg, sample.mp4, sample.webm
-└── exp4/
-    ├── simple-selectors.html, combinator-selectors.html
-    ├── pseudo-class.html, pseudo-element.html
-    └── attribute-selectors.html
+├── exp4/
+│   ├── simple-selectors.html, combinator-selectors.html
+│   ├── pseudo-class.html, pseudo-element.html
+│   └── attribute-selectors.html
+└── exp5/
+    ├── colors.html, background.html, font-text.html, box-model.html
+    └── images/tile.png
 ```
 
 ## Notes
@@ -69,3 +76,4 @@ FSD1-Lab/
   the CSS equivalents come in later experiments.
 - Every Experiment 4 page keeps its CSS in a `<style>` block, so each program is a single file.
   In `exp4/attribute-selectors.html`, `syllabus.pdf` and `about.html` are sample link addresses only.
+- `exp5/images/tile.png` is a placeholder; any small picture (about 120 × 100 px) works for program 5b.

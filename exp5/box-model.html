@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Exp 5d - CSS Box Model</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+    }
+
+    /* The grey wrapper shows the space taken by the margin */
+    .outer {
+      display: inline-block;
+      background-color: lightgray;
+    }
+
+    .box {
+      width: 300px;                  /* i.   content width */
+      border: 10px solid teal;       /* ii.  line around the padding */
+      margin: 30px;                  /* iii. space outside the border */
+      padding: 20px;                 /* iv.  space inside the border */
+      background-color: lightyellow; /* fills the content and the padding */
+    }
+
+    /* Blue marks the content area itself */
+    .content {
+      background-color: lightblue;
+    }
+
+    /* border-box: padding and border are counted INSIDE the width */
+    .border-box {
+      box-sizing: border-box;
+    }
+  </style>
+</head>
+<body>
+  <h1>CSS Box Model</h1>
+  <p>Grey = margin, teal = border, yellow = padding, blue = content.</p>
+
+  <h2>1. Default box (content-box)</h2>
+  <div class="outer">
+    <div class="box">
+      <div class="content">Content: 300px wide</div>
+    </div>
+  </div>
+  <p>Box width = 300 + 2 &times; 20 (padding) + 2 &times; 10 (border) = 360px.
+     With the 30px margin on each side it takes 420px of space.</p>
+
+  <h2>2. Same box with box-sizing: border-box</h2>
+  <div class="outer">
+    <div class="box border-box">
+      <div class="content">Content: 240px wide</div>
+    </div>
+  </div>
+  <p>Box width stays 300px, so the content shrinks to 300 &minus; 40 &minus; 20 = 240px.</p>
+</body>
+</html>

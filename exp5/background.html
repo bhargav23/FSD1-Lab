@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Exp 5b - Fixed Background Image</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      /* the image to use */
+      background-image: url("images/tile.png");
+      /* tile it horizontally only: one row across the page */
+      background-repeat: repeat-x;
+      /* 0% from the left, 50% (halfway) down */
+      background-position: 0% 50%;
+      /* keep it in place when the page scrolls */
+      background-attachment: fixed;
+    }
+    .content {
+      width: 420px;
+      min-height: 1600px;
+      padding: 10px 20px;
+      background-color: rgba(255, 255, 255, 0.85);
+    }
+  </style>
+</head>
+<body>
+  <div class="content">
+    <h1>Fixed Background Image</h1>
+    <p>The row of images sits halfway down the window and runs from left to right.</p>
+    <p>Scroll down: the text moves, but the row of images stays where it is.</p>
+    <h2>The four properties</h2>
+    <p>background-image picks the picture, background-repeat: repeat-x tiles it
+       horizontally, background-position: 0% 50% places it halfway down, and
+       background-attachment: fixed keeps it still while the page scrolls.</p>
+  </div>
+</body>
+</html>
