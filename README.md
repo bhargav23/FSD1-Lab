@@ -20,6 +20,7 @@ keeping the same file names, or change the `src` attributes in the code.
 
 | Exp | Program | File(s) |
 | --- | --- | --- |
+| Intro | First page: skeleton, headings, paragraphs, text formatting, entities | `intro/first-page.html` |
 | 1a | Ordered, unordered, nested and definition lists | `exp1/lists.html` |
 | 1b | Hyperlinks with `href` and `target` | `exp1/links.html`, `exp1/about.html` |
 | 1c | Your and your friend's images linking to profiles | `exp1/profiles.html` |
@@ -45,6 +46,7 @@ keeping the same file names, or change the `src` attributes in the code.
 
 ```text
 FSD1-Lab/
+├── intro/first-page.html
 ├── exp1/
 │   ├── lists.html, links.html, about.html, profiles.html, gallery.html
 │   └── images/
