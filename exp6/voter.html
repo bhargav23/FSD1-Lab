@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Exp 6d - Voter Eligibility</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+    }
+    table {
+      border-collapse: collapse;
+    }
+    th, td {
+      border: 1px solid gray;
+      padding: 8px 14px;
+      text-align: left;
+    }
+    th {
+      background-color: lightgray;
+    }
+    .yes {
+      color: green;
+      font-weight: bold;
+    }
+    .no {
+      color: crimson;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h1>Voter Eligibility Check</h1>
+  <div id="result"></div>
+
+  <script>
+    // 1. Ask for the name and age with prompt dialog boxes
+    let name = prompt("Enter your name:");
+    let age = Number(prompt("Enter your age:"));   // prompt gives text, so convert it
+
+    if (name === null || name === "") {
+      name = "Not given";
+    }
+
+    // 2. Decide whether the voter can vote (voting age in India is 18)
+    let status;
+    let css;
+    if (isNaN(age) || age <= 0) {
+      status = "Invalid age";
+      css = "no";
+    } else if (age >= 18) {
+      status = "Yes, eligible to vote";
+      css = "yes";
+    } else {
+      status = "No, " + (18 - age) + " more year(s) to wait";
+      css = "no";
+    }
+
+    // 3. Show the details in a table
+    document.getElementById("result").innerHTML =
+      "<table>" +
+      "<tr><th>Name</th><td>" + name + "</td></tr>" +
+      "<tr><th>Age</th><td>" + age + "</td></tr>" +
+      "<tr><th>Can vote?</th><td class='" + css + "'>" + status + "</td></tr>" +
+      "</table>";
+  </script>
+</body>
+</html>

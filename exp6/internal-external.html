@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Exp 6a - Internal and External JavaScript</title>
+</head>
+<body>
+  <h1>Internal and External JavaScript</h1>
+
+  <p id="internal-msg"></p>
+  <p id="external-msg"></p>
+
+  <button onclick="greet()">Click me</button>
+  <p id="greeting"></p>
+
+  <!-- 1. INTERNAL JavaScript: code written inside a script tag in this page -->
+  <script>
+    document.getElementById("internal-msg").innerHTML =
+      "This line was written by the INTERNAL script inside the HTML page.";
+  </script>
+
+  <!-- 2. EXTERNAL JavaScript: code kept in a separate file, script.js -->
+  <script src="script.js"></script>
+</body>
+</html>

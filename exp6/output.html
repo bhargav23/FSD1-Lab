@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Exp 6b - Ways to Display Output</title>
+</head>
+<body>
+  <h1>Ways to Display Output</h1>
+
+  <h2>1. innerHTML: change the content of an element</h2>
+  <p id="demo"></p>
+
+  <h2>2. document.write(): write while the page is loading</h2>
+  <script>
+    document.write("<p>This paragraph was written by document.write().</p>");
+  </script>
+
+  <h2>3. window.alert(): a pop-up message box</h2>
+  <button onclick="window.alert('Hello from alert()!')">Show alert</button>
+
+  <h2>4. console.log(): a message for the developer</h2>
+  <button onclick="showInConsole()">Write to console</button>
+  <p>Press F12 and open the Console tab to see the message.</p>
+
+  <h2>5. window.print(): open the print dialog</h2>
+  <button onclick="window.print()">Print this page</button>
+
+  <script>
+    document.getElementById("demo").innerHTML =
+      "This text was put here by <b>innerHTML</b>.";
+
+    function showInConsole() {
+      let total = 10 + 20;
+      console.log("10 + 20 =", total);
+    }
+  </script>
+</body>
+</html>

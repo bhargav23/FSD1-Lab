@@ -1,4 +1,4 @@
-# FSD-1 Lab: Experiments 1–5 (HTML and CSS)
+# FSD-1 Lab: Experiments 1–6 (HTML, CSS and JavaScript)
 
 Full Stack Development – I Lab (Skill Enhancement Course), R-23 regulation,
 II B.Tech II Semester, Department of CSE, Vishnu Institute of Technology, Bhimavaram.
@@ -41,6 +41,10 @@ keeping the same file names, or change the `src` attributes in the code.
 | 5b | Background image halfway down, tiled horizontally, fixed while scrolling | `exp5/background.html`, `exp5/images/tile.png` |
 | 5c | Font and text: size, weight, style, decoration, transform, align | `exp5/font-text.html` |
 | 5d | CSS box model: content, padding, border, margin and `box-sizing` | `exp5/box-model.html` |
+| 6a | Internal JavaScript in the page and external JavaScript in a `.js` file | `exp6/internal-external.html`, `exp6/script.js` |
+| 6b | Output with `innerHTML`, `document.write()`, `alert()`, `console.log()` and `print()` | `exp6/output.html` |
+| 6c | Input with `prompt()`, `confirm()` and form fields, plus type conversion | `exp6/input.html` |
+| 6d | Voter eligibility: ask name and age, show the result in a table | `exp6/voter.html` |
 
 ## Folder structure
 
@@ -64,9 +68,12 @@ FSD1-Lab/
 │   ├── simple-selectors.html, combinator-selectors.html
 │   ├── pseudo-class.html, pseudo-element.html
 │   └── attribute-selectors.html
-└── exp5/
-    ├── colors.html, background.html, font-text.html, box-model.html
-    └── images/tile.png
+├── exp5/
+│   ├── colors.html, background.html, font-text.html, box-model.html
+│   └── images/tile.png
+└── exp6/
+    ├── internal-external.html, script.js
+    └── output.html, input.html, voter.html
 ```
 
 ## Notes
@@ -79,3 +86,5 @@ FSD1-Lab/
 - Every Experiment 4 page keeps its CSS in a `<style>` block, so each program is a single file.
   In `exp4/attribute-selectors.html`, `syllabus.pdf` and `about.html` are sample link addresses only.
 - `exp5/images/tile.png` is a placeholder; any small picture (about 120 × 100 px) works for program 5b.
+- Experiment 6 uses dialog boxes (`prompt`, `confirm`, `alert`). Keep `script.js` in the same folder as
+  `internal-external.html`, and open the DevTools Console (F12) to see `console.log()` output and any errors.

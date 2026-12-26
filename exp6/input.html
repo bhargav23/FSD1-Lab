@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Exp 6c - Ways to Take Input</title>
+</head>
+<body>
+  <h1>Ways to Take Input</h1>
+
+  <h2>1. prompt(): type a value in a dialog box</h2>
+  <button onclick="askName()">Enter your name</button>
+  <p id="name-out"></p>
+
+  <h2>2. confirm(): answer OK or Cancel</h2>
+  <button onclick="askConfirm()">Delete the file?</button>
+  <p id="confirm-out"></p>
+
+  <h2>3. Form input: read a text box with .value</h2>
+  <input type="text" id="city" placeholder="Your city">
+  <button onclick="readCity()">Submit</button>
+  <p id="city-out"></p>
+
+  <h2>4. Type conversion: input always arrives as text</h2>
+  <input type="text" id="num1" value="5">
+  <input type="text" id="num2" value="10">
+  <button onclick="addNumbers()">Add</button>
+  <p id="add-out"></p>
+
+  <script>
+    function askName() {
+      let name = prompt("What is your name?");
+      if (name === null || name === "") {
+        document.getElementById("name-out").innerHTML = "No name entered.";
+      } else {
+        document.getElementById("name-out").innerHTML = "Hello, " + name + "!";
+      }
+    }
+
+    function askConfirm() {
+      let ok = confirm("Do you really want to delete the file?");
+      if (ok) {
+        document.getElementById("confirm-out").innerHTML = "You clicked OK (true).";
+      } else {
+        document.getElementById("confirm-out").innerHTML = "You clicked Cancel (false).";
+      }
+    }
+
+    function readCity() {
+      let city = document.getElementById("city").value;
+      document.getElementById("city-out").innerHTML = "You live in " + city + ".";
+    }
+
+    function addNumbers() {
+      let a = document.getElementById("num1").value;   // "5"  is text (a string)
+      let b = document.getElementById("num2").value;   // "10" is text (a string)
+      document.getElementById("add-out").innerHTML =
+        "Without conversion: a + b = " + (a + b) + "<br>" +
+        "With Number(): " + (Number(a) + Number(b)) + "<br>" +
+        "With parseInt(): " + (parseInt(a) + parseInt(b)) + "<br>" +
+        "parseInt(\"12.5\") = " + parseInt("12.5") +
+        ", parseFloat(\"12.5\") = " + parseFloat("12.5") + "<br>" +
+        "typeof a is " + typeof a + ", typeof Number(a) is " + typeof Number(a);
+    }
+  </script>
+</body>
+</html>
