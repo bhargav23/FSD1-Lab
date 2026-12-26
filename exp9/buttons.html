@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Exp 9b - Functions called by Buttons</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>One Text Box, Four Buttons</h1>
+
+  Number: <input type="text" id="num" value="10"><br>
+  <button onclick="showFactorial()">Factorial</button>
+  <button onclick="showFibonacci()">Fibonacci</button>
+  <button onclick="showPrime()">Prime</button>
+  <button onclick="showPalindrome()">Palindrome</button>
+  <p id="result" class="answer"></p>
+
+  <script src="functions.js"></script>
+  <script>
+    function display(text) {
+      document.getElementById("result").innerHTML = text;
+    }
+
+    // Read the text box; if the value is not valid, say so and return NaN
+    function getNumber() {
+      let n = toNumber(document.getElementById("num").value);
+      if (isNaN(n)) {
+        display("Please enter a whole number from 0 to 1000000.");
+      }
+      return n;
+    }
+
+    // One function for each button: the click event calls it
+    function showFactorial() {
+      let n = getNumber();
+      if (!isNaN(n)) {
+        display("Factorial of " + n + ": " + factorial(n));
+      }
+    }
+
+    function showFibonacci() {
+      let n = getNumber();
+      if (!isNaN(n)) {
+        display("Fibonacci series up to " + n + ": " + fibonacci(n));
+      }
+    }
+
+    function showPrime() {
+      let n = getNumber();
+      if (!isNaN(n)) {
+        display("Prime numbers up to " + n + ": " + primes(n));
+      }
+    }
+
+    function showPalindrome() {
+      let n = getNumber();
+      if (!isNaN(n)) {
+        display(palindrome(n) + " (reversed: " + reverseNumber(n) + ")");
+      }
+    }
+  </script>
+</body>
+</html>

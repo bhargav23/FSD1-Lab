@@ -1,4 +1,4 @@
-# FSD-1 Lab: Experiments 1–8 (HTML, CSS and JavaScript)
+# FSD-1 Lab: Experiments 1–9 (HTML, CSS and JavaScript)
 
 Full Stack Development – I Lab (Skill Enhancement Course), R-23 regulation,
 II B.Tech II Semester, Department of CSE, Vishnu Institute of Technology, Bhimavaram.
@@ -59,6 +59,9 @@ keeping the same file names, or change the `src` attributes in the code.
 | 8d | Object data with `for...in`, `forEach` and `for...of` | `exp8/object-loops.html` |
 | 8e | Armstrong number check | `exp8/armstrong.html` |
 | 8f | Denominations of a bank deposit | `exp8/denominations.html` |
+| 9a | Functions for factorial, Fibonacci series, prime numbers and palindrome | `exp9/functions.html`, `exp9/functions.js` |
+| 9b | A text box and four buttons, each calling its own function | `exp9/buttons.html`, `exp9/functions.js` |
+| 9c | Registration page validation: name, mobile and e-mail | `exp9/register.html` |
 
 ## Folder structure
 
@@ -92,10 +95,14 @@ FSD1-Lab/
 │   ├── style.css   (shared by every exp7 page)
 │   ├── document.html, window.html, array.html, math.html
 │   └── string.html, regex.html, date.html, objects.html
-└── exp8/
-    ├── style.css   (shared by every exp8 page)
-    ├── largest.html, weekdays.html, loops.html
-    └── object-loops.html, armstrong.html, denominations.html
+├── exp8/
+│   ├── style.css   (shared by every exp8 page)
+│   ├── largest.html, weekdays.html, loops.html
+│   └── object-loops.html, armstrong.html, denominations.html
+└── exp9/
+    ├── style.css   (shared by every exp9 page)
+    ├── functions.js   (shared by functions.html and buttons.html)
+    └── functions.html, buttons.html, register.html
 ```
 
 ## Notes
@@ -115,3 +122,5 @@ FSD1-Lab/
   the computer (dates, `Math.random()`, window sizes) will differ from the handout.
 - Every Experiment 8 page links `exp8/style.css`. Program 8a asks for its three numbers with `prompt()` as soon as
   the page opens; the button on the page asks again.
+- Programs 9a and 9b both need `exp9/functions.js` in the same folder. The name rule in 9c allows only letters and
+  digits, so type `RaviKumar`, not `Ravi Kumar`.

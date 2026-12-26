@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Exp 9a - Functions</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Four Functions, One Number</h1>
+  <p id="number" class="answer"></p>
+
+  <table>
+    <thead><tr><th>Function call</th><th>Result</th></tr></thead>
+    <tbody id="out"></tbody>
+  </table>
+  <button onclick="start()">Enter another number</button>
+
+  <script src="functions.js"></script>
+  <script>
+    // Add one row (function call, result) to the table
+    function show(call, result) {
+      document.getElementById("out").innerHTML +=
+        "<tr><td>" + call + "</td><td>" + result + "</td></tr>";
+    }
+
+    function start() {
+      let n = toNumber(prompt("Enter a whole number (0 to 1000000):"));
+      document.getElementById("out").innerHTML = "";
+      if (isNaN(n)) {
+        document.getElementById("number").innerHTML = "Please enter a whole number from 0 to 1000000.";
+        return;
+      }
+      document.getElementById("number").innerHTML = "Number entered: " + n;
+
+      // Call each function and display the value it returns
+      show("factorial(" + n + ")", factorial(n));
+      show("fibonacci(" + n + ")", fibonacci(n));
+      show("primes(" + n + ")", primes(n));
+      show("palindrome(" + n + ")", palindrome(n));
+    }
+
+    start();
+  </script>
+</body>
+</html>

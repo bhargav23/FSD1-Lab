@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Exp 9c - Registration Validation</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Student Registration</h1>
+
+  <form onsubmit="return validateForm()" onreset="clearMessages()" novalidate>
+    <p>
+      <label for="name">Name:</label><br>
+      <input type="text" id="name" onblur="checkName()">
+      <span id="name-msg"></span>
+    </p>
+    <p>
+      <label for="mobile">Mobile:</label><br>
+      <input type="text" id="mobile" onblur="checkMobile()">
+      <span id="mobile-msg"></span>
+    </p>
+    <p>
+      <label for="email">E-mail:</label><br>
+      <input type="text" id="email" onblur="checkEmail()">
+      <span id="email-msg"></span>
+    </p>
+    <button type="submit">Register</button>
+    <button type="reset">Clear</button>
+  </form>
+  <p id="result" class="answer"></p>
+
+  <script>
+    // Test one field against its pattern, show a message beside it, return true or false
+    function checkField(id, pattern, message) {
+      let value = document.getElementById(id).value.trim();
+      let box = document.getElementById(id + "-msg");
+      if (pattern.test(value)) {
+        box.innerHTML = "OK";
+        box.className = "good";
+        return true;
+      }
+      box.innerHTML = message;
+      box.className = "bad";
+      return false;
+    }
+
+    // Starts with a letter, then letters or digits, at least 6 characters in all
+    function checkName() {
+      return checkField("name", /^[A-Za-z][A-Za-z0-9]{5,}$/,
+        "Start with a letter; use only letters and digits; at least 6 characters.");
+    }
+
+    // Exactly 10 digits and nothing else
+    function checkMobile() {
+      return checkField("mobile", /^\d{10}$/, "Enter exactly 10 digits, numbers only.");
+    }
+
+    // something @ something . at least two letters
+    function checkEmail() {
+      return checkField("email", /^[\w.-]+@([\w-]+\.)+[A-Za-z]{2,}$/,
+        "Use the format name@example.com.");
+    }
+
+    // Runs when the form is submitted
+    function validateForm() {
+      // Call all three first, so that every mistake is shown at once
+      let nameOk = checkName();
+      let mobileOk = checkMobile();
+      let emailOk = checkEmail();
+      let result = document.getElementById("result");
+      if (nameOk && mobileOk && emailOk) {
+        result.innerHTML = "Registration successful. Welcome, " +
+          document.getElementById("name").value.trim() + "!";
+      } else {
+        result.innerHTML = "Please correct the fields marked in red.";
+      }
+      return false;   // stay on this page; a real site would send the form when it is valid
+    }
+
+    // Runs when Clear is clicked: remove the old messages too
+    function clearMessages() {
+      document.getElementById("name-msg").innerHTML = "";
+      document.getElementById("mobile-msg").innerHTML = "";
+      document.getElementById("email-msg").innerHTML = "";
+      document.getElementById("result").innerHTML = "";
+    }
+  </script>
+</body>
+</html>
