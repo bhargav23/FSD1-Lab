@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Exp 8a - Largest of Three Integers</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Largest of Three Integers</h1>
+  <p id="numbers"></p>
+  <p id="result" class="answer"></p>
+  <button onclick="findLargest()">Enter three numbers again</button>
+
+  <script>
+    // Read one whole number with prompt(); Cancel or an empty box gives NaN
+    function readInt(message) {
+      let text = prompt(message);
+      if (text === null || text.trim() === "") {
+        return NaN;
+      }
+      return Number(text);
+    }
+
+    function findLargest() {
+      let a = readInt("Enter the first integer:");
+      let b = readInt("Enter the second integer:");
+      let c = readInt("Enter the third integer:");
+      let message;
+
+      if (!Number.isInteger(a) || !Number.isInteger(b) || !Number.isInteger(c)) {
+        message = "Please enter three whole numbers.";
+      } else if (a === b && b === c) {
+        message = "EQUAL NUMBERS";
+      } else if (a >= b && a >= c) {
+        message = a + " LARGER NUMBER";
+      } else if (b >= a && b >= c) {
+        message = b + " LARGER NUMBER";
+      } else {
+        message = c + " LARGER NUMBER";
+      }
+
+      // Show the result as HTML text on the page and in a message dialog
+      document.getElementById("numbers").innerHTML = "Numbers entered: " + a + ", " + b + ", " + c;
+      document.getElementById("result").innerHTML = message;
+      alert(message);
+    }
+
+    findLargest();
+  </script>
+</body>
+</html>

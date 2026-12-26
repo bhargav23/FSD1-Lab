@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Exp 8b - Week Days with switch</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Week Days with switch</h1>
+
+  <h2>1. All seven days</h2>
+  <table>
+    <thead><tr><th>Day number</th><th>Day</th><th>Type</th></tr></thead>
+    <tbody id="days"></tbody>
+  </table>
+
+  <h2>2. Find a day</h2>
+  Day number (1 to 7): <input type="text" id="num" value="3">
+  <button onclick="showDay()">Show day</button>
+  <p id="day-out" class="answer"></p>
+
+  <h2>3. Today</h2>
+  <p id="today"></p>
+
+  <script>
+    // switch compares n with each case; break stops it running into the next case
+    function dayName(n) {
+      let name;
+      switch (n) {
+        case 1: name = "Monday"; break;
+        case 2: name = "Tuesday"; break;
+        case 3: name = "Wednesday"; break;
+        case 4: name = "Thursday"; break;
+        case 5: name = "Friday"; break;
+        case 6: name = "Saturday"; break;
+        case 7: name = "Sunday"; break;
+        default: name = "Invalid day number";
+      }
+      return name;
+    }
+
+    // Cases with no break share the code below them
+    function dayType(n) {
+      switch (n) {
+        case 6:
+        case 7:
+          return "Weekend";
+        case 1: case 2: case 3: case 4: case 5:
+          return "Working day";
+        default:
+          return "";
+      }
+    }
+
+    // 1. A for loop calls dayName() for 1 to 7
+    let rows = "";
+    for (let n = 1; n <= 7; n++) {
+      rows += "<tr><td>" + n + "</td><td>" + dayName(n) + "</td><td>" + dayType(n) + "</td></tr>";
+    }
+    document.getElementById("days").innerHTML = rows;
+
+    // 2. The text box gives text, so convert it: switch matches "3" and 3 as different values
+    function showDay() {
+      let n = Number(document.getElementById("num").value);
+      document.getElementById("day-out").innerHTML = dayName(n) + " " + dayType(n);
+    }
+
+    // 3. getDay() gives 0 for Sunday, so turn 0 into 7
+    let today = new Date().getDay();
+    if (today === 0) {
+      today = 7;
+    }
+    document.getElementById("today").innerHTML =
+      "Today is " + dayName(today) + " (day " + today + "), a " + dayType(today).toLowerCase() + ".";
+  </script>
+</body>
+</html>

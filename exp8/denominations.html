@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Exp 8f - Denominations</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Denominations of a Bank Deposit</h1>
+
+  Amount (Rs.): <input type="text" id="amount" value="163">
+  <button onclick="showNotes()">Show denominations</button>
+  <p id="summary" class="answer"></p>
+
+  <table>
+    <thead><tr><th>Note / coin (Rs.)</th><th>Count</th><th>Value (Rs.)</th></tr></thead>
+    <tbody id="out"></tbody>
+  </table>
+
+  <script>
+    let notes = [100, 50, 20, 10, 5, 2, 1];
+
+    function showNotes() {
+      let amount = Number(document.getElementById("amount").value);
+      if (!Number.isInteger(amount) || amount < 1) {
+        document.getElementById("summary").innerHTML = "Enter a whole amount of at least Rs. 1.";
+        document.getElementById("out").innerHTML = "";
+        return;
+      }
+
+      let left = amount;   // amount still to be given out
+      let rows = "";
+      let parts = [];
+      for (let i = 0; i < notes.length; i++) {
+        let count = Math.floor(left / notes[i]);   // how many of this note fit
+        left = left % notes[i];                    // what remains after them
+        if (count > 0) {
+          parts.push(count + "-" + notes[i] + "'s");
+          rows += "<tr><td>" + notes[i] + "</td><td>" + count + "</td><td>" + count * notes[i] + "</td></tr>";
+        }
+      }
+      rows += "<tr><th>Total</th><th></th><th>" + amount + "</th></tr>";
+
+      // Join the parts as "a, b, c & d"
+      let summary = parts[0];
+      if (parts.length > 1) {
+        summary = parts.slice(0, -1).join(", ") + " & " + parts[parts.length - 1];
+      }
+      document.getElementById("summary").innerHTML = "Rs. " + amount + ": " + summary;
+      document.getElementById("out").innerHTML = rows;
+    }
+
+    showNotes();
+  </script>
+</body>
+</html>

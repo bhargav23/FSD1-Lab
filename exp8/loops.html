@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Exp 8c - Loops</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>1 to 10 with Three Loops</h1>
+
+  <table>
+    <thead><tr><th>Loop</th><th>Output</th></tr></thead>
+    <tbody>
+      <tr><td>for</td><td id="for-out"></td></tr>
+      <tr><td>while</td><td id="while-out"></td></tr>
+      <tr><td>do...while</td><td id="do-out"></td></tr>
+    </tbody>
+  </table>
+
+  <h2>The difference: start at 11</h2>
+  <table>
+    <thead><tr><th>Loop</th><th>Output</th></tr></thead>
+    <tbody>
+      <tr><td>while (i &lt;= 10)</td><td id="while-11"></td></tr>
+      <tr><td>do...while (i &lt;= 10)</td><td id="do-11"></td></tr>
+    </tbody>
+  </table>
+
+  <script>
+    // 1. for: start, condition and step are written together
+    let out1 = "";
+    for (let i = 1; i <= 10; i++) {
+      out1 += i + " ";
+    }
+    document.getElementById("for-out").innerHTML = out1;
+
+    // 2. while: checks the condition before every round
+    let out2 = "";
+    let j = 1;
+    while (j <= 10) {
+      out2 += j + " ";
+      j++;
+    }
+    document.getElementById("while-out").innerHTML = out2;
+
+    // 3. do...while: runs the body first, then checks the condition
+    let out3 = "";
+    let k = 1;
+    do {
+      out3 += k + " ";
+      k++;
+    } while (k <= 10);
+    document.getElementById("do-out").innerHTML = out3;
+
+    // 4. Starting at 11, the condition is false at once
+    let w = 11, wOut = "";
+    while (w <= 10) {
+      wOut += w + " ";
+      w++;
+    }
+    document.getElementById("while-11").innerHTML = wOut + "(nothing: the body never ran)";
+
+    let d = 11, dOut = "";
+    do {
+      dOut += d + " ";
+      d++;
+    } while (d <= 10);
+    document.getElementById("do-11").innerHTML = dOut + "(the body ran once)";
+  </script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Exp 8d - Loops over Objects</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Printing Object Data with Loops</h1>
+
+  <h2>1. for...in: every property of one object</h2>
+  <p id="in-out"></p>
+
+  <h2>2. forEach: every object in an array</h2>
+  <table>
+    <thead><tr><th>S.No.</th><th>Name</th><th>Roll number</th><th>CGPA</th></tr></thead>
+    <tbody id="each-out"></tbody>
+  </table>
+
+  <h2>3. for...of: every value, one at a time</h2>
+  <p id="of-out"></p>
+  <p id="avg-out"></p>
+
+  <script>
+    let student = { name: "Ravi Kumar", roll: "23PA1A0501", branch: "CSE", cgpa: 8.6 };
+
+    let classList = [
+      { name: "Ravi Kumar", roll: "23PA1A0501", cgpa: 8.6 },
+      { name: "Sita", roll: "23PA1A0502", cgpa: 9.1 },
+      { name: "Anil", roll: "23PA1A0503", cgpa: 7.8 }
+    ];
+
+    // 1. for...in gives the property names (keys) of an object
+    let text1 = "";
+    for (let key in student) {
+      text1 += key + ": " + student[key] + "<br>";
+    }
+    document.getElementById("in-out").innerHTML = text1;
+
+    // 2. forEach runs a function once for each item of an array
+    let rows = "";
+    classList.forEach(function (s, index) {
+      rows += "<tr><td>" + (index + 1) + "</td><td>" + s.name + "</td><td>" +
+              s.roll + "</td><td>" + s.cgpa + "</td></tr>";
+    });
+    document.getElementById("each-out").innerHTML = rows;
+
+    // 3. for...of gives the values themselves
+    let text3 = "";
+    for (let value of Object.values(student)) {
+      text3 += value + "<br>";
+    }
+    document.getElementById("of-out").innerHTML = text3;
+
+    let sum = 0;
+    for (let s of classList) {
+      sum += s.cgpa;
+    }
+    document.getElementById("avg-out").innerHTML =
+      "Average CGPA of the class: " + (sum / classList.length).toFixed(2);
+  </script>
+</body>
+</html>
