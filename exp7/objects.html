@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Exp 7h - User-defined Objects</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>User-defined Objects</h1>
+
+  <h2>1. Properties, methods and accessors</h2>
+  <table>
+    <thead><tr><th>Code</th><th>Result</th></tr></thead>
+    <tbody id="out1"></tbody>
+  </table>
+
+  <h2>2. Constructor</h2>
+  <table>
+    <thead><tr><th>Code</th><th>Result</th></tr></thead>
+    <tbody id="out2"></tbody>
+  </table>
+
+  <h2>3. Displaying an object</h2>
+  <table>
+    <thead><tr><th>Code</th><th>Result</th></tr></thead>
+    <tbody id="out3"></tbody>
+  </table>
+
+  <script>
+    // Add one row (code, result) to the table with the given id
+    function show(id, code, result) {
+      document.getElementById(id).innerHTML +=
+        "<tr><td><code>" + code + "</code></td><td>" + result + "</td></tr>";
+    }
+
+    // 1. An object literal: properties, a method, a getter and a setter
+    let student = {
+      name: "Ravi Kumar",                 // properties: name: value pairs
+      roll: "23PA1A0501",
+      marks: [78, 92, 65],
+      total: function () {                // method: a function inside the object
+        return this.marks[0] + this.marks[1] + this.marks[2];
+      },
+      get average() {                     // getter: read like a property
+        return (this.total() / this.marks.length).toFixed(1);
+      },
+      set section(value) {                // setter: assign like a property
+        this.sec = value.toUpperCase();
+      }
+    };
+    show("out1", "student.name", student.name);
+    show("out1", 'student["roll"]', student["roll"]);
+    show("out1", "student.total()", student.total());
+    show("out1", "student.average", student.average);
+    student.section = "b";
+    show("out1", 'student.section = "b";  student.sec', student.sec);
+    student.branch = "CSE";               // a new property can be added at any time
+    show("out1", 'student.branch = "CSE";  student.branch', student.branch);
+
+    // 2. A constructor function makes many objects of the same shape with new
+    function Student(name, roll, branch) {
+      this.name = name;
+      this.roll = roll;
+      this.branch = branch;
+      this.greet = function () {
+        return "Hello, I am " + this.name + " from " + this.branch + ".";
+      };
+    }
+    let s1 = new Student("Sita", "23PA1A0502", "ECE");
+    let s2 = new Student("Anil", "23PA1A0503", "CSE");
+    show("out2", "s1.greet()", s1.greet());
+    show("out2", "s2.greet()", s2.greet());
+    show("out2", "s1 instanceof Student", s1 instanceof Student);
+
+    // 3. Ways to display an object
+    show("out3", "s1  (the object itself)", s1);
+    let line = "";
+    for (let key in s1) {                 // for...in visits every property name
+      if (typeof s1[key] !== "function") {
+        line += key + " = " + s1[key] + "; ";
+      }
+    }
+    show("out3", "for (let key in s1) { ... }", line);
+    show("out3", "Object.keys(s2)", "[" + Object.keys(s2).join(", ") + "]");
+    show("out3", "JSON.stringify(student)", JSON.stringify(student));
+  </script>
+</body>
+</html>

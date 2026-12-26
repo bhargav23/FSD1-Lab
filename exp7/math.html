@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Exp 7d - Math Object</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>The Math Object</h1>
+
+  <h2>1. Properties and methods</h2>
+  <table>
+    <thead><tr><th>Code</th><th>Result</th></tr></thead>
+    <tbody id="out"></tbody>
+  </table>
+
+  <h2>2. Using Math</h2>
+  <button onclick="rollDice()">Roll a dice</button>
+  <p id="dice-out"></p>
+
+  Radius: <input type="text" id="radius" value="7">
+  <button onclick="circleArea()">Area of the circle</button>
+  <p id="area-out"></p>
+
+  <script>
+    // Add one row (code, result) to the results table
+    function show(code, result) {
+      document.getElementById("out").innerHTML +=
+        "<tr><td><code>" + code + "</code></td><td>" + result + "</td></tr>";
+    }
+
+    // Properties: fixed mathematical constants
+    show("Math.PI", Math.PI);
+    show("Math.E", Math.E);
+    show("Math.SQRT2", Math.SQRT2);
+
+    // Methods: Math is used directly, never with new
+    show("Math.round(4.6)", Math.round(4.6));
+    show("Math.round(4.4)", Math.round(4.4));
+    show("Math.ceil(4.1)", Math.ceil(4.1));
+    show("Math.floor(4.9)", Math.floor(4.9));
+    show("Math.trunc(-4.7)", Math.trunc(-4.7));
+    show("Math.abs(-7)", Math.abs(-7));
+    show("Math.sqrt(144)", Math.sqrt(144));
+    show("Math.cbrt(27)", Math.cbrt(27));
+    show("Math.pow(2, 10)", Math.pow(2, 10));
+    show("Math.max(12, 45, 7)", Math.max(12, 45, 7));
+    show("Math.min(12, 45, 7)", Math.min(12, 45, 7));
+    show("Math.random()", Math.random());
+
+    // Math.random() gives 0 to 0.999...; this turns it into a whole number from 1 to 6
+    function rollDice() {
+      let dice = Math.floor(Math.random() * 6) + 1;
+      document.getElementById("dice-out").innerHTML = "You rolled " + dice;
+    }
+
+    // Area = PI x r x r, rounded to 2 decimal places with toFixed()
+    function circleArea() {
+      let r = Number(document.getElementById("radius").value);
+      let area = Math.PI * Math.pow(r, 2);
+      document.getElementById("area-out").innerHTML =
+        "Area of a circle of radius " + r + " = " + area.toFixed(2);
+    }
+  </script>
+</body>
+</html>

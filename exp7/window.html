@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Exp 7b - Window Object</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>The window Object</h1>
+
+  <h2>1. Properties</h2>
+  <table>
+    <thead><tr><th>Code</th><th>Result</th></tr></thead>
+    <tbody id="out"></tbody>
+  </table>
+
+  <h2>2. Methods</h2>
+  <button onclick="openWin()">window.open()</button>
+  <button onclick="closeWin()">close()</button>
+  <p id="win-out"></p>
+
+  <button onclick="later()">setTimeout(): message after 2 seconds</button>
+  <p id="timer-out"></p>
+
+  <button onclick="startCount()">setInterval(): start counting</button>
+  <button onclick="stopCount()">clearInterval(): stop</button>
+  <p id="count-out">Seconds: 0</p>
+
+  <script>
+    // Add one row (code, result) to the results table
+    function show(code, result) {
+      document.getElementById("out").innerHTML +=
+        "<tr><td><code>" + code + "</code></td><td>" + result + "</td></tr>";
+    }
+
+    // Properties of window and the objects it holds
+    show("window.innerWidth", window.innerWidth);
+    show("window.innerHeight", window.innerHeight);
+    show("screen.width", screen.width);
+    show("screen.height", screen.height);
+    show("location.href", location.href);
+    show("location.hostname", location.hostname);
+    show("navigator.language", navigator.language);
+    show("history.length", history.length);
+
+    // open() and close(): a new browser window
+    let myWin;
+    function openWin() {
+      myWin = window.open("", "myWin", "width=400,height=250");
+      myWin.document.write("<h2>Opened by window.open()</h2>");
+      document.getElementById("win-out").innerHTML = "A new window was opened.";
+    }
+    function closeWin() {
+      if (myWin) {
+        myWin.close();
+        document.getElementById("win-out").innerHTML = "The new window was closed.";
+      }
+    }
+
+    // setTimeout(): run a function once, after a delay in milliseconds
+    function later() {
+      document.getElementById("timer-out").innerHTML = "Waiting 2 seconds...";
+      setTimeout(function () {
+        document.getElementById("timer-out").innerHTML = "setTimeout() ran after 2 seconds.";
+      }, 2000);
+    }
+
+    // setInterval(): run a function again and again; clearInterval() stops it
+    let count = 0;
+    let timerId;
+    function startCount() {
+      clearInterval(timerId);   // never run two counters at once
+      timerId = setInterval(function () {
+        count++;
+        document.getElementById("count-out").innerHTML = "Seconds: " + count;
+      }, 1000);
+    }
+    function stopCount() {
+      clearInterval(timerId);
+    }
+  </script>
+</body>
+</html>

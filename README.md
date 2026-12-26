@@ -1,4 +1,4 @@
-# FSD-1 Lab: Experiments 1–6 (HTML, CSS and JavaScript)
+# FSD-1 Lab: Experiments 1–7 (HTML, CSS and JavaScript)
 
 Full Stack Development – I Lab (Skill Enhancement Course), R-23 regulation,
 II B.Tech II Semester, Department of CSE, Vishnu Institute of Technology, Bhimavaram.
@@ -45,6 +45,14 @@ keeping the same file names, or change the `src` attributes in the code.
 | 6b | Output with `innerHTML`, `document.write()`, `alert()`, `console.log()` and `print()` | `exp6/output.html` |
 | 6c | Input with `prompt()`, `confirm()` and form fields, plus type conversion | `exp6/input.html` |
 | 6d | Voter eligibility: ask name and age, show the result in a table | `exp6/voter.html` |
+| 7a | `document` object properties and methods | `exp7/document.html` |
+| 7b | `window` object properties and methods, including timers | `exp7/window.html` |
+| 7c | `Array` object properties and methods | `exp7/array.html` |
+| 7d | `Math` object properties and methods | `exp7/math.html` |
+| 7e | `String` object properties and methods | `exp7/string.html` |
+| 7f | `RegExp` object properties and methods, with a form check | `exp7/regex.html` |
+| 7g | `Date` object methods and a live clock | `exp7/date.html` |
+| 7h | User-defined objects: properties, methods, accessors, constructors, display | `exp7/objects.html` |
 
 ## Folder structure
 
@@ -71,9 +79,13 @@ FSD1-Lab/
 ├── exp5/
 │   ├── colors.html, background.html, font-text.html, box-model.html
 │   └── images/tile.png
-└── exp6/
-    ├── internal-external.html, script.js
-    └── output.html, input.html, voter.html
+├── exp6/
+│   ├── internal-external.html, script.js
+│   └── output.html, input.html, voter.html
+└── exp7/
+    ├── style.css   (shared by every exp7 page)
+    ├── document.html, window.html, array.html, math.html
+    └── string.html, regex.html, date.html, objects.html
 ```
 
 ## Notes
@@ -88,3 +100,6 @@ FSD1-Lab/
 - `exp5/images/tile.png` is a placeholder; any small picture (about 120 × 100 px) works for program 5b.
 - Experiment 6 uses dialog boxes (`prompt`, `confirm`, `alert`). Keep `script.js` in the same folder as
   `internal-external.html`, and open the DevTools Console (F12) to see `console.log()` output and any errors.
+- Every Experiment 7 page links `exp7/style.css` for its table borders. Open the pages with Live Server:
+  programs 7a and 7b then show an address starting `http://127.0.0.1:5500`. Values that depend on the moment or
+  the computer (dates, `Math.random()`, window sizes) will differ from the handout.

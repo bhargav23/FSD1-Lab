@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Exp 7e - String Object</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>The String Object</h1>
+
+  <h2>1. Properties and methods</h2>
+  <p>let text = "Full Stack Development";</p>
+  <table>
+    <thead><tr><th>Code</th><th>Result</th></tr></thead>
+    <tbody id="out"></tbody>
+  </table>
+
+  <h2>2. Palindrome check</h2>
+  Word: <input type="text" id="word" value="Madam">
+  <button onclick="checkWord()">Check</button>
+  <p id="word-out"></p>
+
+  <script>
+    // Add one row (code, result) to the results table
+    function show(code, result) {
+      document.getElementById("out").innerHTML +=
+        "<tr><td><code>" + code + "</code></td><td>" + result + "</td></tr>";
+    }
+    // Put a string inside quotes so spaces can be seen
+    function q(str) {
+      return '"' + str + '"';
+    }
+
+    let text = "Full Stack Development";
+    show("text.length", text.length);
+    show("text.toUpperCase()", q(text.toUpperCase()));
+    show("text.toLowerCase()", q(text.toLowerCase()));
+    show("text.charAt(0)", q(text.charAt(0)));
+    show('text.indexOf("Stack")', text.indexOf("Stack"));
+    show('text.includes("Dev")', text.includes("Dev"));
+    show('text.startsWith("Full")', text.startsWith("Full"));
+    show("text.slice(5, 10)", q(text.slice(5, 10)));
+    show("text.substring(11)", q(text.substring(11)));
+    show('text.replace("Full", "Half")', q(text.replace("Full", "Half")));
+    show('text.split(" ")', "[" + text.split(" ").join(", ") + "]");
+    show('"Vishnu".concat(" Institute")', q("Vishnu".concat(" Institute")));
+    show('"   hello   ".trim()', q("   hello   ".trim()));
+    show('"7".padStart(3, "0")', q("7".padStart(3, "0")));
+    show('"ab".repeat(3)', q("ab".repeat(3)));
+
+    // A palindrome reads the same backwards: split into letters, reverse, join
+    function checkWord() {
+      let word = document.getElementById("word").value.trim().toLowerCase();
+      let reversed = word.split("").reverse().join("");
+      let answer = (word === reversed) ? " is a palindrome." : " is not a palindrome.";
+      document.getElementById("word-out").innerHTML =
+        q(word) + " reversed is " + q(reversed) + ", so it" + answer;
+    }
+  </script>
+</body>
+</html>

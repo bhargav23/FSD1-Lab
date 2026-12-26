@@ -1,0 +1,7 @@
+/* Shared style for every Experiment 7 page */
+body { font-family: Arial, sans-serif; margin: 20px; }
+table { border-collapse: collapse; margin-bottom: 12px; }
+th, td { border: 1px solid #999; padding: 6px 10px; text-align: left; }
+th { background: #e2e8f0; }
+code { white-space: pre; }
+button { margin: 4px 4px 4px 0; }

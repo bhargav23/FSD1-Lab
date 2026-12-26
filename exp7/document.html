@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Exp 7a - Document Object</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>The document Object</h1>
+
+  <h2>1. Elements on this page</h2>
+  <p class="fruit">Mango</p>
+  <p class="fruit">Banana</p>
+  <p class="fruit">Guava</p>
+  <a href="https://developer.mozilla.org">MDN Web Docs</a> |
+  <a href="https://www.w3schools.com">W3Schools</a>
+
+  <form>
+    <input type="text" id="fruit" value="Papaya">
+    <button type="button" onclick="addFruit()">Add with createElement()</button>
+  </form>
+  <ul id="list"></ul>
+
+  <button onclick="changeTitle()">Change document.title</button>
+  <p id="title-out"></p>
+
+  <h2>2. Properties and methods</h2>
+  <table>
+    <thead><tr><th>Code</th><th>Result</th></tr></thead>
+    <tbody id="out"></tbody>
+  </table>
+
+  <script>
+    // Add one row (code, result) to the results table
+    function show(code, result) {
+      document.getElementById("out").innerHTML +=
+        "<tr><td><code>" + code + "</code></td><td>" + result + "</td></tr>";
+    }
+
+    // Properties: information about the page
+    show("document.title", document.title);
+    show("document.URL", document.URL);
+    show("document.characterSet", document.characterSet);
+    show("document.lastModified", document.lastModified);
+    show("document.links.length", document.links.length);
+    show("document.forms.length", document.forms.length);
+
+    // Methods: find elements on the page
+    show('document.getElementById("fruit").value', document.getElementById("fruit").value);
+    show('document.getElementsByTagName("p").length', document.getElementsByTagName("p").length);
+    show('document.getElementsByClassName("fruit")[1].innerHTML',
+         document.getElementsByClassName("fruit")[1].innerHTML);
+    show('document.querySelector("a").innerHTML', document.querySelector("a").innerHTML);
+    show('document.querySelectorAll(".fruit").length', document.querySelectorAll(".fruit").length);
+
+    // Method: create a new element and add it to the page
+    function addFruit() {
+      let li = document.createElement("li");
+      li.innerHTML = document.getElementById("fruit").value;
+      document.getElementById("list").appendChild(li);
+    }
+
+    // Property: change the text in the browser tab
+    function changeTitle() {
+      document.title = "Title changed by JavaScript";
+      document.getElementById("title-out").innerHTML = "Look at the browser tab: " + document.title;
+    }
+  </script>
+</body>
+</html>

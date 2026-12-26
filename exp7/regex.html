@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Exp 7f - RegExp Object</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>The RegExp Object</h1>
+
+  <h2>1. Properties and methods</h2>
+  <p>let text = "Java and JavaScript are different. I like javascript.";</p>
+  <table>
+    <thead><tr><th>Code</th><th>Result</th></tr></thead>
+    <tbody id="out"></tbody>
+  </table>
+
+  <h2>2. Form check with test()</h2>
+  Email: <input type="text" id="email" value="ravi.kumar@vishnu.edu.in"><br>
+  Mobile: <input type="text" id="mobile" value="98765 43210">
+  <button onclick="checkForm()">Check</button>
+  <p id="form-out"></p>
+
+  <script>
+    // Add one row (code, result) to the results table
+    function show(code, result) {
+      document.getElementById("out").innerHTML +=
+        "<tr><td><code>" + code + "</code></td><td>" + result + "</td></tr>";
+    }
+
+    let text = "Java and JavaScript are different. I like javascript.";
+
+    // Two ways to make a RegExp object, and its properties
+    let re = new RegExp("java", "gi");   // same as /java/gi
+    show('new RegExp("java", "gi")', re);
+    show("re.source", re.source);
+    show("re.flags", re.flags);
+    show("re.global", re.global);
+    show("re.ignoreCase", re.ignoreCase);
+
+    // RegExp methods: test() and exec()
+    let mobile = /^[6-9]\d{9}$/;   // 10 digits, starting with 6, 7, 8 or 9
+    show(mobile + '.test("9876543210")', mobile.test("9876543210"));
+    show(mobile + '.test("12345")', mobile.test("12345"));
+    let datePattern = /(\d{2})-(\d{2})-(\d{4})/;
+    let found = datePattern.exec("Exam on 15-03-2027");
+    show(datePattern + '.exec("Exam on 15-03-2027")',
+         "match: " + found[0] + ", day: " + found[1] + ", year: " + found[3] + ", at index " + found.index);
+
+    // String methods that take a RegExp
+    show("text.match(/java/gi)", "[" + text.match(/java/gi).join(", ") + "]");
+    show("text.search(/script/i)", text.search(/script/i));
+    show('text.replace(/java/gi, "JS")', text.replace(/java/gi, "JS"));
+    let separators = /[,;\s]+/;   // one or more commas, semicolons or spaces
+    show('"red, green;blue  yellow".split(' + separators + ')',
+         "[" + "red, green;blue  yellow".split(separators).join(", ") + "]");
+
+    // Checking form input: test() returns true or false
+    function checkForm() {
+      let email = document.getElementById("email").value;
+      let phone = document.getElementById("mobile").value;
+      let emailOk = /^[\w.]+@[\w.]+\.[a-z]{2,}$/i.test(email);
+      let phoneOk = mobile.test(phone);
+      document.getElementById("form-out").innerHTML =
+        "Email: " + (emailOk ? "valid" : "invalid") + "<br>" +
+        "Mobile: " + (phoneOk ? "valid" : "invalid (10 digits, no spaces, starting 6 to 9)");
+    }
+  </script>
+</body>
+</html>

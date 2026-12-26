@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Exp 7c - Array Object</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>The Array Object</h1>
+
+  <h2>1. An array of strings</h2>
+  <table>
+    <thead><tr><th>Code</th><th>Result</th></tr></thead>
+    <tbody id="out1"></tbody>
+  </table>
+
+  <h2>2. An array of numbers</h2>
+  <table>
+    <thead><tr><th>Code</th><th>Result</th></tr></thead>
+    <tbody id="out2"></tbody>
+  </table>
+
+  <script>
+    // Add one row (code, result) to the table with the given id
+    function show(id, code, result) {
+      document.getElementById(id).innerHTML +=
+        "<tr><td><code>" + code + "</code></td><td>" + result + "</td></tr>";
+    }
+    // Show an array inside [ ]
+    function list(arr) {
+      return "[" + arr.join(", ") + "]";
+    }
+
+    // 1. Methods that change the array are run first; the row shows the array afterwards
+    let fruits = ["Mango", "Apple", "Banana"];
+    show("out1", "fruits", list(fruits));
+    show("out1", "fruits.length", fruits.length);
+    fruits.push("Guava");
+    show("out1", 'fruits.push("Guava")', list(fruits));
+    fruits.pop();
+    show("out1", "fruits.pop()", list(fruits));
+    fruits.unshift("Kiwi");
+    show("out1", 'fruits.unshift("Kiwi")', list(fruits));
+    fruits.shift();
+    show("out1", "fruits.shift()", list(fruits));
+    show("out1", 'fruits.indexOf("Apple")', fruits.indexOf("Apple"));
+    show("out1", 'fruits.includes("Grapes")', fruits.includes("Grapes"));
+    show("out1", "fruits.slice(1, 3)", list(fruits.slice(1, 3)));
+    show("out1", 'fruits.join(" | ")', fruits.join(" | "));
+    fruits.splice(1, 1, "Orange");
+    show("out1", 'fruits.splice(1, 1, "Orange")', list(fruits));
+    fruits.reverse();
+    show("out1", "fruits.reverse()", list(fruits));
+
+    // 2. sort() compares as text unless you give it a compare function
+    let nums = [10, 9, 100, 25];
+    show("out2", "nums", list(nums));
+    nums.sort();
+    show("out2", "nums.sort()", list(nums));
+    nums.sort(function (a, b) { return a - b; });
+    show("out2", "nums.sort(function (a, b) { return a - b; })", list(nums));
+    show("out2", "nums.map(function (n) { return n * 2; })",
+         list(nums.map(function (n) { return n * 2; })));
+    show("out2", "nums.filter(function (n) { return n > 20; })",
+         list(nums.filter(function (n) { return n > 20; })));
+    let total = 0;
+    nums.forEach(function (n) { total = total + n; });
+    show("out2", "nums.forEach(...) to add them", total);
+    show("out2", "Array.isArray(nums)", Array.isArray(nums));
+  </script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Exp 7g - Date Object</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>The Date Object</h1>
+
+  <h2>1. Today: methods that read a date</h2>
+  <table>
+    <thead><tr><th>Code</th><th>Result</th></tr></thead>
+    <tbody id="out1"></tbody>
+  </table>
+
+  <h2>2. A fixed date: making, changing and comparing dates</h2>
+  <table>
+    <thead><tr><th>Code</th><th>Result</th></tr></thead>
+    <tbody id="out2"></tbody>
+  </table>
+
+  <h2>3. A live clock</h2>
+  <p id="clock"></p>
+
+  <script>
+    // Add one row (code, result) to the table with the given id
+    function show(id, code, result) {
+      document.getElementById(id).innerHTML +=
+        "<tr><td><code>" + code + "</code></td><td>" + result + "</td></tr>";
+    }
+
+    // 1. new Date() with nothing inside gives the current date and time
+    let now = new Date();
+    let days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+    show("out1", "now.toString()", now.toString());
+    show("out1", "now.toDateString()", now.toDateString());
+    show("out1", 'now.toLocaleDateString("en-IN")', now.toLocaleDateString("en-IN"));
+    show("out1", 'now.toLocaleTimeString("en-IN")', now.toLocaleTimeString("en-IN"));
+    show("out1", "now.getFullYear()", now.getFullYear());
+    show("out1", "now.getMonth()", now.getMonth() + " (0 = January, so add 1)");
+    show("out1", "now.getDate()", now.getDate());
+    show("out1", "days[now.getDay()]", days[now.getDay()] + " (getDay() gives " + now.getDay() + ")");
+    show("out1", "now.getHours()", now.getHours());
+    show("out1", "now.getMinutes()", now.getMinutes());
+    show("out1", "now.getTime()", now.getTime() + " (milliseconds since 1 Jan 1970)");
+
+    // 2. new Date(year, month, day): months count from 0, so 2 means March
+    let exam = new Date(2027, 2, 15);
+    show("out2", "new Date(2027, 2, 15).toDateString()", exam.toDateString());
+    exam.setDate(exam.getDate() + 10);
+    show("out2", "exam.setDate(exam.getDate() + 10)", exam.toDateString());
+    let msPerDay = 1000 * 60 * 60 * 24;
+    let daysLeft = Math.ceil((exam - now) / msPerDay);
+    show("out2", "Math.ceil((exam - now) / msPerDay)", daysLeft + " days from today to " + exam.toDateString());
+    show("out2", "exam > now", exam > now);
+
+    // 3. setInterval() runs showTime() every second
+    function showTime() {
+      document.getElementById("clock").innerHTML = new Date().toLocaleTimeString("en-IN");
+    }
+    showTime();
+    setInterval(showTime, 1000);
+  </script>
+</body>
+</html>
